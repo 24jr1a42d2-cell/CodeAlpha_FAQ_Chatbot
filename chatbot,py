@@ -1,0 +1,36 @@
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+faq_questions = [
+    "What is AI?",
+    "What is Python?",
+    "What is Machine Learning?",
+    "What is NLP?"
+]
+
+faq_answers = [
+    "AI stands for Artificial Intelligence.",
+    "Python is a programming language.",
+    "Machine Learning is a subset of AI.",
+    "NLP stands for Natural Language Processing."
+]
+
+vectorizer = TfidfVectorizer()
+faq_vectors = vectorizer.fit_transform(faq_questions)
+
+print("FAQ Chatbot")
+print("Type 'exit' to quit")
+
+while True:
+    user_input = input("You: ")
+
+    if user_input.lower() == "exit":
+        print("Chatbot: Goodbye!")
+        break
+
+    user_vector = vectorizer.transform([user_input])
+    similarity = cosine_similarity(user_vector, faq_vectors)
+
+    index = similarity.argmax()
+
+    print("Chatbot:", faq_answers[index])
